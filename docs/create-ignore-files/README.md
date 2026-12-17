@@ -1,17 +1,16 @@
-# ignore skill
+# create-ignore-files skill
 
 Write managed ignore rules for the tools that actually enforce them. Example env files stay visible. `.gitignore` is not edited.
 
 ## Install
 
 ```bash
-npx skills add manu-kaushik/agent-kit --skill ignore
+npx skills add manu-kaushik/agent-kit --skill create-ignore-files
 ```
 
-Manual install: copy [`skills/ignore/`](../../skills/ignore/) to your agent's skills directory.
+Manual install: copy [`skills/create-ignore-files/`](../../skills/create-ignore-files/) to your agent's skills directory.
 
-Open a project and run `/ignore`. `/source init` does not run this skill.
-
+Open a project and run `/create-ignore-files`. `/source init` does not run this skill.
 ## Files
 
 | Tool | File | Notes |
@@ -26,7 +25,7 @@ Open a project and run `/ignore`. `/source init` does not run this skill.
 | Gemini Code Assist, Android Studio | `.aiexclude` | No `!` support. Lists concrete env names instead of `.env.*`, so `.env.example` is not excluded. |
 | Amp | — | No ignore file. Amp's docs reject one. |
 
-Each file keeps a marked block. A later `/ignore` replaces that block and leaves your other lines in place.
+Each file keeps a marked block. A later `/create-ignore-files` replaces that block and leaves your other lines in place.
 
 ## What gets ignored
 

@@ -71,7 +71,7 @@ agent-kit/
 ├── docs/
 │   ├── source/
 │   │   └── README.md
-│   ├── ignore/
+│   ├── create-ignore-files/
 │   │   └── README.md
 │   ├── security/
 │   │   └── README.md
@@ -87,7 +87,7 @@ agent-kit/
 │   ├── source/
 │   │   ├── SKILL.md
 │   │   └── templates/
-│   ├── ignore/
+│   ├── create-ignore-files/
 │   │   └── SKILL.md
 │   └── security/
 │       └── SKILL.md
@@ -109,9 +109,9 @@ agent-kit/
 
 | Task    | Command |
 | ------- | ------- |
-| Install | `npx skills add manu-kaushik/agent-kit --skill source`, `--skill ignore`, or `--skill security` |
+| Install | `npx skills add manu-kaushik/agent-kit --skill source`, `--skill create-ignore-files`, or `--skill security` |
 | Dev     | — |
-| Test    | `npx skills add manu-kaushik/agent-kit --list` (expect `source`, `ignore`, and `security`) |
+| Test    | `npx skills add manu-kaushik/agent-kit --list` (expect `source`, `create-ignore-files`, and `security`) |
 | Lint    | — |
 | Build   | — |
 
@@ -121,7 +121,7 @@ Engineering standards are a manual copy of the chosen files in `rules/engineerin
 
 ## Configuration
 
-No env vars or secrets. Skills CLI: `npx skills add manu-kaushik/agent-kit --skill source`, `--skill ignore`, or `--skill security` (no `-g` flag — not supported). Manual paths include `~/.cursor/skills/`, `~/.claude/skills/`, and equivalent paths for Codex and other supported agents.
+No env vars or secrets. Skills CLI: `npx skills add manu-kaushik/agent-kit --skill source`, `--skill create-ignore-files`, or `--skill security` (no `-g` flag — not supported). Manual paths include `~/.cursor/skills/`, `~/.claude/skills/`, and equivalent paths for Codex and other supported agents.
 
 This repo uses **AGENTS.md** only
 
@@ -137,7 +137,7 @@ The source skill has three commands; in a target project, `SOURCE.md` is always 
 
 For both guidance files, run `init --agents` and `init --claude` separately.
 
-Three skills, one directory each under `skills/`: `source`, `ignore`, and `security`. Do not reintroduce an `agents/` + `claude/` split — two `SKILL.md` copies of the same name would publish as two skills.
+Three skills, one directory each under `skills/`: `source`, `create-ignore-files`, and `security`. Do not reintroduce an `agents/` + `claude/` split — two `SKILL.md` copies of the same name would publish as two skills.
 
 ## Conventions
 
@@ -149,8 +149,8 @@ Three skills, one directory each under `skills/`: `source`, `ignore`, and `secur
 ## Constraints
 
 - MIT license
-- Ships the `source`, `ignore`, and `security` skills, the `commit-message` and `refine-prompt` commands, and optional engineering rules — no subagents, installers, or plugin manifests
-- Distribution: skills CLI / `npx skills add manu-kaushik/agent-kit --skill source`, `--skill ignore`, or `--skill security`
+- Ships the `source`, `create-ignore-files`, and `security` skills, the `commit-message` and `refine-prompt` commands, and optional engineering rules — no subagents, installers, or plugin manifests
+- Distribution: skills CLI / `npx skills add manu-kaushik/agent-kit --skill source`, `--skill create-ignore-files`, or `--skill security`
 - One `SKILL.md` per skill name. Do not add a second copy of the same skill.
 
 ## External services
@@ -174,14 +174,15 @@ Three skills, one directory each under `skills/`: `source`, `ignore`, and `secur
 - **SOURCE section shape** — Current focus is one paragraph (refresh rewrites it when longer). Deferred and Open decisions are one line each; refresh removes a line only when the work is done or the question is resolved, and a resolved question is appended to Decisions first. Decisions stay append-only; supersede with a new bullet that names the old one. `check` reports Shape separately. No second progress file and no character cap. The section map lives in the source skill and the AGENTS.md template. Init copies that template only when AGENTS.md is missing; refresh syncs the Boundaries block and leaves the rest of an installed AGENTS.md alone.
 - **Facts copied from existing guidance** — init and refresh read an existing AGENTS.md and CLAUDE.md and copy project facts into empty SOURCE sections. Workflow, boundaries, and the guidance files stay, including the copied paragraphs. The summary names what was copied so those paragraphs can be removed by hand. When the two files disagree, the section stays `<!-- TODO: confirm -->`.
 - **Engineering standards are optional** — five rules in `rules/engineering/` (principles, code quality, testing, safety, communication), each `alwaysApply: false`. Copy the ones a project needs. They are not part of `/source init` and not installed by the skills CLI. Boundaries stay in the source skill. This repo does not install them into its own `.cursor/rules/`.
-- **Ignore skill** — `/ignore` writes a marked `.cursorignore` block for secrets and stack build or vendor folders. It does not repeat Cursor defaults (`.env*`, `node_modules/`, lockfiles). `!**/.env.example`, `!**/.env.sample`, and `!**/.env.template` stay visible. It does not edit `.gitignore`, and `/source init` does not run it. Supersedes the single-skill limit in the older v1 constraint.
-- **Ignore skill covers other tools** — the same secrets and stack folders are written to Claude Code (`Read` deny rules in `.claude/settings.json`), Codex (a permission-profile deny table, skipped when `sandbox_mode` is set), Windsurf (`.codeiumignore`), Cline (`.clineignore`), Gemini CLI (`.geminiignore`), Antigravity (`.antigravityignore`), and `.aiexclude`. `.claudeignore` is not created. Amp is skipped because it has no ignore file. Supersedes the Cursor-only ignore decision above.
-- **Skills CLI install includes ignore** — `npx skills add manu-kaushik/agent-kit --skill source` or `--skill ignore`. `-g` is still not supported. Supersedes the source-only install decision above.
+- **create-ignore-files skill** — `/create-ignore-files` writes a marked `.cursorignore` block for secrets and stack build or vendor folders. It does not repeat Cursor defaults (`.env*`, `node_modules/`, lockfiles). `!**/.env.example`, `!**/.env.sample`, and `!**/.env.template` stay visible. It does not edit `.gitignore`, and `/source init` does not run it. Supersedes the single-skill limit in the older v1 constraint.
+- **create-ignore-files covers other tools** — the same secrets and stack folders are written to Claude Code (`Read` deny rules in `.claude/settings.json`), Codex (a permission-profile deny table, skipped when `sandbox_mode` is set), Windsurf (`.codeiumignore`), Cline (`.clineignore`), Gemini CLI (`.geminiignore`), Antigravity (`.antigravityignore`), and `.aiexclude`. `.claudeignore` is not created. Amp is skipped because it has no ignore file. Supersedes the Cursor-only ignore decision above.
+- **Skills CLI install includes create-ignore-files** — `npx skills add manu-kaushik/agent-kit --skill source` or `--skill create-ignore-files`. `-g` is still not supported. Supersedes the source-only install decision above.
 - **One Project context** — init adds the source-of-truth marker to an existing Project context section. It prepends the pointer file only when that section is missing, so a templated guidance file does not get a second one.
 - **No subagents** — `code-reviewer`, `docs-keeper`, and `board-triage` are dropped in favor of commands. The subagent file-shape convention is removed with them. Supersedes the Deferred subagents item.
 - **refine-prompt command** — `/refine-prompt <request>` reads `SOURCE.md` and the related code, read-only, then prints a one-line goal plus constraint bullets in a code block and stops. It calls a mechanism "existing" only when it found one in the repo, and it never starts the work.
 - **Security skill** — `/security init`, `search`, `fix`, and `snooze`. State lives in `.agents/security.json` (interval, default 7 days; last search; snooze; open counts), never `SECURITY.md`, which GitHub reserves for disclosure policy. `init` writes a `<!-- security: reminder -->` block into AGENTS.md and/or CLAUDE.md, so any agent reminds once per chat when a scan is due, and asks to recreate the file or remove the block when the file is missing. `search` runs each ecosystem's own auditor (including `dotnet list package --vulnerable`) plus OSV-Scanner when installed, lists uncovered lockfiles with an OSV-Scanner install suggestion, and never installs tools. No account-based scanners such as Snyk. `fix` applies non-breaking upgrades after one approval, asks separately for each major upgrade, runs tests, and never builds, commits, or edits `.gitignore`.
 - **Security skill is model-invocable** — it omits `disable-model-invocation` so the agent can load it when the user accepts the reminder. Its description limits use to `/security` commands or an accepted reminder. Exception to the frontmatter convention.
+
 ## Deferred
 
 - Distribution: `install.sh`, `install.ps1`, and a Claude Code plugin marketplace manifest, after commands exist.

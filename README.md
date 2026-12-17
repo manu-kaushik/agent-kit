@@ -14,15 +14,15 @@ npx skills add manu-kaushik/agent-kit --skill source
 
 Run `/source init` in a project to bootstrap. Manual install: copy [`skills/source/`](skills/source/) to your agent's skills directory.
 
-### ignore
+### create-ignore-files
 
-Writes ignore rules for Cursor, Claude Code, Codex, Windsurf, Cline, Gemini, and Antigravity. Keeps `.env.example` visible and does not edit `.gitignore`. [Full reference →](docs/ignore/)
+Creates agent ignore files for Cursor, Claude Code, Codex, Windsurf, Cline, Gemini, and Antigravity. Keeps `.env.example` visible and does not edit `.gitignore`. [Full reference →](docs/create-ignore-files/)
 
 ```bash
-npx skills add manu-kaushik/agent-kit --skill ignore
+npx skills add manu-kaushik/agent-kit --skill create-ignore-files
 ```
 
-Run `/ignore` in a project. Manual install: copy [`skills/ignore/`](skills/ignore/) to your agent's skills directory.
+Run `/create-ignore-files` in a project. Manual install: copy [`skills/create-ignore-files/`](skills/create-ignore-files/) to your agent's skills directory.
 
 ### security
 

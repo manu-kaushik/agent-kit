@@ -10,7 +10,7 @@ A personal, reusable kit of AI-agent tooling — skills, commands, and optional 
 
 ## Current focus
 
-v2 source skill, the ignore skill, and the `commit-message` and `refine-prompt` commands shipped. Workflows are commands, not subagents. Deferred work: install scripts; commit-message as skill is an Open decision.
+v2 source skill, the ignore and security skills, and the `commit-message` and `refine-prompt` commands shipped. Workflows are commands, not subagents. Deferred work: install scripts; commit-message as skill is an Open decision.
 
 ## Stack
 
@@ -31,6 +31,8 @@ agent-kit/
 │   │   └── README.md
 │   ├── ignore/
 │   │   └── README.md
+│   ├── security/
+│   │   └── README.md
 │   ├── commit-message/
 │   │   └── README.md
 │   ├── refine-prompt/
@@ -44,7 +46,9 @@ agent-kit/
 │   ├── source/
 │   │   ├── SKILL.md
 │   │   └── templates/
-│   └── ignore/
+│   ├── ignore/
+│   │   └── SKILL.md
+│   └── security/
 │       └── SKILL.md
 ├── commands/
 │   ├── commit-message.md
@@ -64,9 +68,9 @@ agent-kit/
 
 | Task    | Command |
 | ------- | ------- |
-| Install | `npx skills add manu-kaushik/agent-kit --skill source` or `--skill ignore` |
+| Install | `npx skills add manu-kaushik/agent-kit --skill source`, `--skill ignore`, or `--skill security` |
 | Dev     | — |
-| Test    | `npx skills add manu-kaushik/agent-kit --list` (expect `source` and `ignore`) |
+| Test    | `npx skills add manu-kaushik/agent-kit --list` (expect `source`, `ignore`, and `security`) |
 | Lint    | — |
 | Build   | — |
 
@@ -76,7 +80,7 @@ Engineering standards are a manual copy of the chosen files in `rules/engineerin
 
 ## Configuration
 
-No env vars or secrets. Skills CLI: `npx skills add manu-kaushik/agent-kit --skill source` or `--skill ignore` (no `-g` flag — not supported). Manual paths include `~/.cursor/skills/`, `~/.claude/skills/`, and equivalent paths for Codex and other supported agents.
+No env vars or secrets. Skills CLI: `npx skills add manu-kaushik/agent-kit --skill source`, `--skill ignore`, or `--skill security` (no `-g` flag — not supported). Manual paths include `~/.cursor/skills/`, `~/.claude/skills/`, and equivalent paths for Codex and other supported agents.
 
 This repo uses **AGENTS.md** only — no root `CLAUDE.md`.
 
@@ -92,7 +96,7 @@ Three commands; `SOURCE.md` is always in scope. Flags `--agents` or `--claude`:
 
 For both guidance files, run `init --agents` and `init --claude` separately.
 
-Two skills, one directory each under `skills/`: `source` and `ignore`. Do not reintroduce an `agents/` + `claude/` split — two `SKILL.md` copies of the same name would publish as two skills.
+Three skills, one directory each under `skills/`: `source`, `ignore`, and `security`. Do not reintroduce an `agents/` + `claude/` split — two `SKILL.md` copies of the same name would publish as two skills.
 
 ## Conventions
 
@@ -104,8 +108,8 @@ Two skills, one directory each under `skills/`: `source` and `ignore`. Do not re
 ## Constraints
 
 - MIT license
-- Ships the `source` and `ignore` skills, the `commit-message` and `refine-prompt` commands, and optional engineering rules — no subagents, installers, or plugin manifests
-- Distribution: skills CLI / `npx skills add manu-kaushik/agent-kit --skill source` or `--skill ignore`
+- Ships the `source`, `ignore`, and `security` skills, the `commit-message` and `refine-prompt` commands, and optional engineering rules — no subagents, installers, or plugin manifests
+- Distribution: skills CLI / `npx skills add manu-kaushik/agent-kit --skill source`, `--skill ignore`, or `--skill security`
 - One `SKILL.md` per skill name. Do not add a second copy of the same skill.
 
 ## External services
@@ -135,6 +139,8 @@ Two skills, one directory each under `skills/`: `source` and `ignore`. Do not re
 - **One Project context** — init adds the source-of-truth marker to an existing Project context section. It prepends the pointer file only when that section is missing, so a templated guidance file does not get a second one.
 - **No subagents** — `code-reviewer`, `docs-keeper`, and `board-triage` are dropped in favor of commands. The subagent file-shape convention is removed with them. Supersedes the Deferred subagents item.
 - **refine-prompt command** — `/refine-prompt <request>` reads `SOURCE.md` and the related code, read-only, then prints a one-line goal plus constraint bullets in a code block and stops. It calls a mechanism "existing" only when it found one in the repo, and it never starts the work.
+- **Security skill** — `/security init`, `search`, `fix`, and `snooze`. State lives in `.agents/security.json` (interval, default 7 days; last search; snooze; open counts), never `SECURITY.md`, which GitHub reserves for disclosure policy. `init` writes a `<!-- security: reminder -->` block into AGENTS.md and/or CLAUDE.md, so any agent reminds once per chat when a scan is due, and asks to recreate the file or remove the block when the file is missing. `search` runs each ecosystem's own auditor (including `dotnet list package --vulnerable`) plus OSV-Scanner when installed, lists uncovered lockfiles with an OSV-Scanner install suggestion, and never installs tools. No account-based scanners such as Snyk. `fix` applies non-breaking upgrades after one approval, asks separately for each major upgrade, runs tests, and never builds, commits, or edits `.gitignore`.
+- **Security skill is model-invocable** — it omits `disable-model-invocation` so the agent can load it when the user accepts the reminder. Its description limits use to `/security` commands or an accepted reminder. Exception to the frontmatter convention.
 
 ## Deferred
 

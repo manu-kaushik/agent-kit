@@ -24,6 +24,16 @@ npx skills add manu-kaushik/agent-kit --skill ignore
 
 Run `/ignore` in a project. Manual install: copy [`skills/ignore/`](skills/ignore/) to your agent's skills directory.
 
+### security
+
+Audits dependencies with each ecosystem's own tool (npm, Composer, pip, Cargo, Go, Bundler, .NET, OSV-Scanner), applies non-breaking fixes after approval, and reminds you in any agent when a scan is due. [Full reference →](docs/security/)
+
+```bash
+npx skills add manu-kaushik/agent-kit --skill security
+```
+
+Run `/security init` in a project, then `/security search` and `/security fix`. Manual install: copy [`skills/security/`](skills/security/) to your agent's skills directory.
+
 ## Commands
 
 ### commit-message

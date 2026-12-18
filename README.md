@@ -16,7 +16,7 @@ Run `/source init` in a project to bootstrap. Manual install: copy [`skills/sour
 
 ### create-ignore-files
 
-Creates agent ignore files for Cursor, Claude Code, Codex, Windsurf, Cline, Gemini, and Antigravity. Keeps `.env.example` visible and does not edit `.gitignore`. [Full reference →](docs/create-ignore-files/)
+Creates agent ignore files only for the tools you use (Cursor, Claude Code, Codex, Windsurf, Cline, Gemini, Antigravity), detected or named. Keeps `.env.example` visible and adds missing env files and dependency and build folders to `.gitignore`. [Full reference →](docs/create-ignore-files/)
 
 ```bash
 npx skills add manu-kaushik/agent-kit --skill create-ignore-files

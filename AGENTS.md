@@ -52,7 +52,7 @@ A personal, reusable kit of AI-agent tooling — skills, commands, and optional 
 
 ## Current focus
 
-v2 source skill, the ignore and security skills, and the `commit-message` and `refine-prompt` commands shipped. Workflows are commands, not subagents. Deferred work: install scripts; commit-message as skill is an Open decision.
+v2 source skill, the create-ignore-files and security skills, and the `commit-message` and `refine-prompt` commands shipped. Workflows are commands, not subagents. Next work is the Deferred list: migrating commands to manual-only skills, MCP templates, tighter engineering rules, review/verify/retro skills, stack add-ons, and a Node installer. Commit-message as a skill is still an Open decision.
 
 ## Stack
 
@@ -189,7 +189,12 @@ Three skills, one directory each under `skills/`: `source`, `create-ignore-files
 
 ## Deferred
 
-- Distribution: `install.sh`, `install.ps1`, and a Claude Code plugin marketplace manifest, after commands exist.
+- Distribution: a single zero-dependency `node scripts/install.mjs` for macOS, Linux, and Windows instead of `install.sh` and `install.ps1`, plus a Claude Code plugin marketplace manifest, after commands exist.
+- Migrate `commands/` to manual-only skills: `commit-message` and `refine-prompt` become `skills/<name>/SKILL.md` with `disable-model-invocation: true`, installable via `npx skills add`.
+- MCP templates: OS-agnostic `.cursor/mcp.json` configs using `${env:NAME}` and `${workspaceFolder}` for Laravel (`laravel-boost`), Next.js (`next-devtools-mcp` + `shadcn`), and Flutter (`dart mcp-server`), as `templates/mcp/` or a `setup-mcp` skill.
+- Tighten `rules/engineering/`: merge the universal guardrails (safety, testing, communication) into 1–2 `alwaysApply: true` files, and keep separate `.mdc` files only for glob-scoped rules.
+- Workflow skills: `/review` (diff review against AGENTS.md and missing tests), `/verify` (lint, typecheck, tests, then print manual build and migration commands), `/retro` (tighten rules after a messy session).
+- Stack add-ons: a README section with install commands for external skills (`laravel/boost`, `vercel-labs/agent-skills`, `flutter/agent-plugins`, `dart-lang/skills`, `pbakaus/impeccable`).
 - Additional skills: capture them when they resurface. Do not invent a list.
 
 ## Open decisions
